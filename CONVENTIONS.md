@@ -931,6 +931,17 @@ id: conventions.formats.env
 - One `KEY=value` per line: no spaces around `=`, no `export`, quote values containing spaces.
 - Optional: the tool runs without it; env vars keep their place in config precedence (`CONVENTIONS/INTERFACES/CONFIG.md`).
 
+### Minimal example
+
+A comment goes on every key. The value with spaces is quoted. The values are placeholders, never real credentials.
+
+```sh
+## Port the dashboard listens on
+DASHBOARD_PORT=8080
+## Directory for dashboard state; quotes because of the space
+DASHBOARD_DATA_DIR="/var/lib/example data"
+```
+
 ---
 <!-- source: CONVENTIONS/FORMATS/JSON.md -->
 ---
@@ -1006,6 +1017,7 @@ id: conventions.formats.markdown.style
 - One sentence or rule per line; never hard-wrap mid-sentence (clean diffs).
 - No trailing spaces, no `\` or two-space line breaks; a blank line separates blocks.
 - Relative links inside a repo; name files and paths in backticks.
+- Examples: sibling file `[Tables](TABLES.md)`; heading in this repo `[Checklist](../../../CONTRIBUTING/WRITING.md#checklist)`.
 - Language and voice: `CONVENTIONS/REPO/WRITING.md`.
 - markdownlint defaults apply, minus line length (MD013) and any rule these lines override.
 - Frontmatter, tables, GitHub extras: `CONVENTIONS/FORMATS/MARKDOWN/FRONTMATTER.md`, `CONVENTIONS/FORMATS/MARKDOWN/TABLES.md`, `CONVENTIONS/FORMATS/MARKDOWN/GITHUB-EXTRAS.md`.
@@ -1024,6 +1036,16 @@ id: conventions.formats.markdown.tables
 - Short cells: a value or phrase, no paragraphs or lists; link out for detail.
 - No merged or empty structural cells; one fact per cell.
 - Wide tables are fine: GitHub scrolls them horizontally; never split one table into several to fit.
+
+### Escaped pipe
+
+The pipe inside the code span is escaped, so the row keeps its two cells:
+
+```markdown
+| Command | Purpose |
+|---|---|
+| `grep ERROR app.log \| wc -l` | count matching lines |
+```
 
 ---
 <!-- source: CONVENTIONS/FORMATS/TOML.md -->
@@ -1202,7 +1224,18 @@ id: conventions.github.issues
 ## Issues
 > Load when: creating, triaging or closing issues, or adding issue templates.
 
-- Issue forms: `.github/ISSUE_TEMPLATE/<name>.yml` (bug, feature) with `labels:` preset; org default in the org `.github` repo (`CONVENTIONS/GITHUB/ORGANIZATIONS.md`).
+- Issue forms: `.github/ISSUE_TEMPLATE/<name>.yml` with `labels:` preset; org default in the org `.github` repo (`CONVENTIONS/GITHUB/ORGANIZATIONS.md`).
+
+| Form | File | Preset labels |
+|---|---|---|
+| Rule bug | `.github/ISSUE_TEMPLATE/rule-bug.yml` | `bug` |
+| Rule proposal | `.github/ISSUE_TEMPLATE/rule-proposal.yml` | `feat` |
+| Tooling bug | `.github/ISSUE_TEMPLATE/tooling-bug.yml` | `bug`, `area/meta` |
+| Profile request | `.github/ISSUE_TEMPLATE/profile-request.yml` | `feat`, `area/agents` |
+| Pack proposal | `.github/ISSUE_TEMPLATE/pack-proposal.yml` | `feat`, `needs-triage` |
+| Adapter request | `.github/ISSUE_TEMPLATE/adapter-request.yml` | `feat`, `needs-triage` |
+| Spec RFC | `.github/ISSUE_TEMPLATE/spec-rfc.yml` | `feat`, `needs-triage` |
+
 - `.github/ISSUE_TEMPLATE/config.yml`: `blank_issues_enabled: false`; `contact_links` to Discussions, docs or support.
 - Title: imperative, specific, no type prefix (`Fix crash on empty config`, `Add --json to list`); type goes in the label.
 - Label on creation (`CONVENTIONS/GITHUB/REPO/LABELS.md`); set the issue type when the org defines types (`--type Bug`).
@@ -2299,6 +2332,7 @@ id: conventions.workflow.branches
 - `main` is the only long-lived branch: current stable truth; installs track it. No direct commits.
 - Every change: short-lived branch off `main` → PR into `main` → merge → delete the branch.
 - Name by intent: `feat/<x>`, `fix/<x>`, `docs/<x>`, `chore/<x>`, `experimental/<x>`, `legacy/<x>`; private staging: `local/<x>`.
+- Examples: `docs/issue-form-guide`, `fix/lane-check-scope`, `feat/profile-defaults`.
 
 | Prefix | Use for | Scope (CI-enforced) |
 |---|---|---|
@@ -2326,6 +2360,7 @@ id: conventions.workflow.commits
 - English, imperative, one subject line ≤ 72 chars; body only when the why is not obvious.
 - Type prefix with optional scope: `feat(core): …`, `fix(core): …`, `docs: …`, `ci: …`, `chore: …`, `refactor: …`, `test: …`.
 - Version bump → append the version: `feat: signed package lists (0.3.1)`.
+- Examples: `docs: list the issue forms`, `fix(meta): accept chore branches in lane-check`, `feat: profile-aware adapters (3.2.0)`.
 - Never web-UI defaults (`Update README.md`, `Create file`) on `main`.
 - One topic per commit and per PR; commits land on `main` as written (merge commit or rebase, never squash), so each one follows this format (`CONVENTIONS/WORKFLOW/BRANCHES.md`).
 
@@ -2366,6 +2401,7 @@ id: conventions.workflow.verification
 
 - Prove it works with the cheapest real check: build, run, hit the path.
 - Run existing tests covering touched code; full suite only for cross-cutting changes.
+- Examples: docs-only edit → `META/tools/build.sh && META/tools/check.sh`; one Go package → `go test ./internal/lint/`; shell edit → `bash -n <file> && shellcheck <file>`.
 - New tests only for: non-trivial logic, regressions, parsers, security boundaries, public APIs.
 - Never: tests for glue/getters/one-off scripts, tests of tests, mocks of mocks, tests that re-assert the implementation.
 - Tests and experiments use throwaway state (temp `HOME`, config dir, DB, `GNUPGHOME`); never the real config, data or keys.
