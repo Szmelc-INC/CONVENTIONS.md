@@ -1801,7 +1801,7 @@ Rule `id` values identify rules, not releases or file locations. An ID MUST be u
 
 ### Rule files
 
-A rule is a UTF-8 Markdown file with a first-level heading, a `Load when` line, and zero or one YAML front matter block. A rule file MUST begin either with `# ` or with a front matter delimiter at the start of the file. If present, the front matter MUST be the first block and MUST close before the Markdown body. After front matter, the first nonblank content line MUST be `# <title>` and the next nonblank line MUST be `> Load when: <expression>`.
+A rule is a UTF-8 Markdown file with a first-level heading, a `Load when` line, and zero or one YAML front matter block. A rule file MUST begin either with `#` followed by a space, or with a front matter delimiter at the start of the file. If present, the front matter MUST be the first block and MUST close before the Markdown body. After front matter, the first nonblank content line MUST be `# <title>` and the next nonblank line MUST be `> Load when: <expression>`.
 
 The title and trigger line MUST each occupy one physical line. The title MUST be non-empty. The trigger expression MUST be non-empty. A rule MUST have a stable `id` in front matter when it is indexed as stable or experimental. A collection MUST reject duplicate IDs.
 
@@ -1821,8 +1821,25 @@ The following keys are defined:
 | `since` | string | Optional format or collection release identifier that introduced the rule. It is informational and MUST NOT change parsing. |
 | `supersedes` | array of strings | Optional IDs of rules this rule replaces. This records a relationship; it does not itself delete or disable those rules. |
 | `locales` | string | Optional space-separated `<language-tag>=<path>` companion mappings. English stays canonical; each path is relative to the collection root and points to a companion document outside the indexed rule tree. |
+| `requires` | array of strings | Optional IDs of rules that MUST be loaded before this rule. Format 1.1: directed, acyclic (`Format 1.1 keys`). |
+| `links` | array of strings | Optional IDs of related rules. Format 1.1: undirected and advisory. |
+| `sources` | array of strings | Optional canonical URIs, or collection-relative paths, of the external material the rule was verified against. Format 1.1. |
+| `version` | string | Optional external version or revision the rule was verified against. Format 1.1. |
+| `verified_at` | string | Optional full-date `YYYY-MM-DD` of the last source review. Format 1.1. |
+| `owner` | string | Optional team or maintainer responsible for review. Format 1.1. |
+| `tier` | string | Optional logical level `L0` to `L5` in a consumer's routing or governance model. Format 1.1. |
 
 An ID MUST match `[a-z0-9]+([.-][a-z0-9]+)*`. `scope`, `tools`, `tags`, and `supersedes` MUST contain only non-empty strings and MUST NOT contain duplicate values. Unknown front matter keys are extensions: a 1.0 reader MUST preserve or ignore them without assigning meaning. Producers SHOULD use a reverse-domain or repository-qualified prefix for extension keys to reduce collisions.
+
+#### Format 1.1 keys
+
+Format 1.1 is an additive revision of this document. Every key marked Format 1.1 is optional. A 1.0 reader MUST treat each one as an unknown extension: preserve or ignore, without assigning meaning. A manifest or index that uses any Format 1.1 key MUST declare `format_version: "1.1"`. A collection that uses none of them MAY keep declaring `"1.0"`. A reader that supports 1.1 MUST also accept collections that omit every Format 1.1 key.
+
+- `requires` is a directed load dependency: the target rule MUST be loaded before the rule that declares it. A rule MUST NOT require itself. A collection MUST NOT contain a `requires` cycle. A target that no rule in the collection defines is invalid. Consumers load transitive prerequisites first. Validation tooling MUST report the file and rule that failed.
+- `links` is an undirected, advisory relationship. A consumer MAY present linked rules together. It MUST NOT treat `links` as a load prerequisite. A rule MUST NOT link to itself.
+- `requires` and `links` values MUST match the ID pattern above and MUST NOT contain duplicate values.
+- `sources`, `version`, `verified_at`, and `owner` record provenance for material adopted from an external source. Verification means the rule was compared against the named source at the recorded version and date. It is not implied by familiarity. A collection SHOULD provide all four values together, and SHOULD keep `verified_at` current on review.
+- `tier` records a logical level `L0` to `L5`. It is independent of `status` and of profile selection. A consumer MAY use it for routing or governance and MAY ignore it.
 
 The `locales` value contains space-separated `tag=path` pairs. For example, use `locales: pl=translations/RULE-PL.md`. Tags MUST be valid BCP 47 language tags and unique after case-insensitive comparison. Paths MUST be safe collection-relative paths that exist. A path MUST NOT point to the canonical English rule. The canonical rule remains the source for IDs, triggers, status and scope. A consumer MAY show a language selector when companions exist. Missing languages MUST fall back to English. Companion files are not separate rules. They MUST NOT be indexed or included in an all-rules bundle.
 

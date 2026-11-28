@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://szmelc-inc.github.io/CONVENTIONS.md/SPEC/schemas/front-matter.schema.json",
-  "title": "Conventions Format 1.0 rule front matter",
+  "title": "Conventions rule front matter (Format 1.0 and 1.1)",
   "type": "object",
   "properties": {
     "id": {"type": "string", "pattern": "^[a-z0-9]+([.-][a-z0-9]+)*$"},
@@ -11,7 +11,14 @@
     "tags": {"$ref": "#/$defs/stringList"},
     "since": {"type": "string", "minLength": 1},
     "supersedes": {"$ref": "#/$defs/idList"},
-    "locales": {"type": "string", "minLength": 1, "description": "Space-separated BCP 47 language tag=repository-relative path pairs; English remains canonical."}
+    "locales": {"type": "string", "minLength": 1, "description": "Space-separated BCP 47 language tag=repository-relative path pairs; English remains canonical."},
+    "requires": {"$ref": "#/$defs/idList", "description": "Format 1.1: directed load prerequisites; the target rule is loaded first. Acyclic at the collection level."},
+    "links": {"$ref": "#/$defs/idList", "description": "Format 1.1: undirected, advisory related rules."},
+    "sources": {"$ref": "#/$defs/stringList", "description": "Format 1.1: canonical URIs or collection-relative paths of the reviewed external material."},
+    "version": {"type": "string", "minLength": 1, "description": "Format 1.1: the external version or revision the rule was verified against."},
+    "verified_at": {"type": "string", "format": "date", "description": "Format 1.1: full-date of the last source review."},
+    "owner": {"type": "string", "minLength": 1, "description": "Format 1.1: team or maintainer responsible for review."},
+    "tier": {"enum": ["L0", "L1", "L2", "L3", "L4", "L5"], "description": "Format 1.1: logical level in a consumer's routing or governance model."}
   },
   "patternProperties": {"^[a-z][a-z0-9]*(\\.[a-z][a-z0-9-]*)+$": {}},
   "additionalProperties": true,

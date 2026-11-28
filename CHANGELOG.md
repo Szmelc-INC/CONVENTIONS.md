@@ -18,6 +18,8 @@ All notable changes to the conventions are documented here. Format: [Keep a Chan
 
 - Context-system proposal (`SPEC/proposals/0002-context-system.md`) and decision 0002, which maps it onto the format, the Go CLI and the roadmap stages.
 
+- Conventions Format 1.1 (additive draft): optional rule front matter keys `requires`, `links`, provenance (`sources`, `version`, `verified_at`, `owner`) and `tier`; updated front-matter schema and conformance fixtures (`SPEC/`). One PR per slice from decision 0002; this is slice 1 (#142).
+
 ## [3.1.0] - 2026-11-26
 
 ### Added

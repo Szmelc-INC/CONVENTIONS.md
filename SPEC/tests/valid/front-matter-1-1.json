@@ -1,0 +1,1 @@
+{"schema":"front-matter","value":{"id":"example.shell.rules","status":"stable","requires":["example.workflow.errors"],"links":["example.cli.output"],"sources":["https://example.invalid/spec/shell"],"version":"POSIX.1-2017","verified_at":"2026-11-20","owner":"shell-team","tier":"L2"}}
