@@ -20,6 +20,8 @@ All notable changes to the conventions are documented here. Format: [Keep a Chan
 
 - Concrete examples in the workflow rules: branch names (`CONVENTIONS/WORKFLOW/BRANCHES.md`), commit subjects (`CONVENTIONS/WORKFLOW/COMMITS.md`), and verification commands (`CONVENTIONS/WORKFLOW/VERIFICATION.md`).
 
+- The issue rules list every issue form with its file and preset labels (`CONVENTIONS/GITHUB/ISSUES.md`).
+
 ## [3.1.0] - 2026-11-26
 
 ### Added
