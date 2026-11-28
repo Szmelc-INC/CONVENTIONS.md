@@ -385,7 +385,7 @@ var commandUsages = map[string]string{
 	"init": "init [path]", "install": "install [--only HARNESS,...] [--dry-run]", "uninstall": "uninstall [--only HARNESS,...] [--dry-run] [--yes]",
 	"status": "status", "lint": "lint [dir] [--format sarif [file]]", "build": "build [dir]",
 	"add": "add <pack|git-url>", "update": "update", "doctor": "doctor", "explain": "explain <rule-id>",
-		"match": "match <task> [files…]", "tui": "tui", "completion": "completion <zsh|bash|fish>", "version": "version [--json]",
+	"match": "match <task> [files…]", "tui": "tui", "completion": "completion <zsh|bash|fish>", "version": "version [--json]",
 	"resolve": "resolve [WORKSPACE] [--paths|--json|--bundle] [--include ID]… [--exclude ID]… [--ignore-file FILE] [--limit N]",
 }
 

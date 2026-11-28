@@ -12,8 +12,8 @@ import (
 
 type Rule struct {
 	Path, ID, Title, Trigger, Body string
-	Scope                         []string
-	Requires                      []string
+	Scope                          []string
+	Requires                       []string
 }
 
 func Find(root string) ([]Rule, error) {
