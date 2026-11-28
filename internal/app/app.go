@@ -10,12 +10,14 @@ import (
 	"path/filepath"
 	"runtime"
 	"sort"
+	"strconv"
 	"strings"
 
 	"github.com/Szmelc-INC/CONVENTIONS.md/internal/catalog"
 	"github.com/Szmelc-INC/CONVENTIONS.md/internal/config"
 	"github.com/Szmelc-INC/CONVENTIONS.md/internal/installer"
 	"github.com/Szmelc-INC/CONVENTIONS.md/internal/lint"
+	"github.com/Szmelc-INC/CONVENTIONS.md/internal/resolve"
 )
 
 const version = "3.2.0-dev"
@@ -218,6 +220,44 @@ func Run(args []string, out, errOut io.Writer) int {
 			}
 		}
 		return 0
+	case "resolve":
+		workspace, mode, includes, excludes, ignoreFile, limit, usageErr := parseResolveArgs(rest)
+		if usageErr != nil {
+			return fail(errOut, "E_USAGE", usageErr, 2)
+		}
+		if jsonOut {
+			mode = "json"
+		}
+		rules, _ := catalog.Find(".")
+		result, resolveErr := resolve.Run(rules, workspace, resolve.Options{
+			Includes:   includes,
+			Excludes:   excludes,
+			IgnoreFile: ignoreFile,
+			Limit:      limit,
+		})
+		if resolveErr != nil {
+			return fail(errOut, "E_RESOLVE", resolveErr, 1)
+		}
+		switch mode {
+		case "json":
+			return jsonResult(out, result)
+		case "bundle":
+			var b strings.Builder
+			fmt.Fprintf(&b, "# Conventions bundle\n\nWorkspace: %s\nRules: %d\n", result.Workspace, len(result.Selected))
+			for _, s := range result.Selected {
+				body, err := catalog.ReadFile(s.Path)
+				if err != nil {
+					return fail(errOut, "E_RESOLVE", fmt.Errorf("read rule %s: %w", s.Path, err), 1)
+				}
+				fmt.Fprintf(&b, "\n---\n\n## %s\n\n%s", s.Path, body)
+			}
+			fmt.Fprint(out, b.String())
+		default:
+			for _, s := range result.Selected {
+				fmt.Fprintln(out, s.Path)
+			}
+		}
+		return 0
 	case "add", "update":
 		return fail(errOut, "E_NOT_IMPLEMENTED", fmt.Errorf("%s requires pack registry support", cmd), 1)
 	case "tui":
@@ -277,6 +317,66 @@ func matchRules(rules []catalog.Rule, task string, files []string) ([]catalog.Ru
 	}
 	return matches, nil
 }
+
+func parseResolveArgs(args []string) (workspace, mode string, includes, excludes []string, ignoreFile string, limit int, err error) {
+	workspace = "."
+	mode = "paths"
+	workspaceSet := false
+	fail := func(format string, a ...any) (string, string, []string, []string, string, int, error) {
+		return workspace, mode, includes, excludes, ignoreFile, limit, fmt.Errorf(format, a...)
+	}
+	for i := 0; i < len(args); i++ {
+		switch args[i] {
+		case "--paths", "--json", "--bundle":
+			mode = strings.TrimPrefix(args[i], "--")
+		case "--include", "--exclude":
+			i++
+			if i >= len(args) {
+				return fail("%s needs a rule id", args[i-1])
+			}
+			if args[i-1] == "--include" {
+				includes = append(includes, args[i])
+			} else {
+				excludes = append(excludes, args[i])
+			}
+		case "--ignore-file":
+			i++
+			if i >= len(args) {
+				return fail("--ignore-file needs a path")
+			}
+			ignoreFile = args[i]
+		case "--limit":
+			i++
+			if i >= len(args) {
+				return fail("--limit needs a number")
+			}
+			n, convErr := strconv.Atoi(args[i])
+			if convErr != nil || n <= 0 {
+				return fail("--limit needs a positive number")
+			}
+			limit = n
+		default:
+			if strings.HasPrefix(args[i], "-") {
+				return fail("unknown flag %q", args[i])
+			}
+			if workspaceSet {
+				return fail("one workspace expected, got %q and %q", workspace, args[i])
+			}
+			workspace = args[i]
+			workspaceSet = true
+		}
+	}
+	return workspace, mode, includes, excludes, ignoreFile, limit, nil
+}
+
+func jsonResult(out io.Writer, v any) int {
+	enc := json.NewEncoder(out)
+	enc.SetIndent("", "  ")
+	if err := enc.Encode(v); err != nil {
+		return fail(out, "E_JSON", err, 1)
+	}
+	return 0
+}
 func help(w io.Writer) {
 	fmt.Fprintf(w, "conventions — conventions manager\n\nCommands: %s\nGlobal flags: --json, --no-color, --config PATH\nConfig: ~/.config/conventions/config.toml (TOML); telemetry is disabled.\n", strings.Join(commandNames(), ", "))
 }
@@ -286,6 +386,7 @@ var commandUsages = map[string]string{
 	"status": "status", "lint": "lint [dir] [--format sarif [file]]", "build": "build [dir]",
 	"add": "add <pack|git-url>", "update": "update", "doctor": "doctor", "explain": "explain <rule-id>",
 	"match": "match <task> [files…]", "tui": "tui", "completion": "completion <zsh|bash|fish>", "version": "version [--json]",
+	"resolve": "resolve [WORKSPACE] [--paths|--json|--bundle] [--include ID]… [--exclude ID]… [--ignore-file FILE] [--limit N]",
 }
 
 func commandNames() []string {

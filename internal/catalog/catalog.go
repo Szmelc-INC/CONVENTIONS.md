@@ -6,9 +6,15 @@ import (
 	"path/filepath"
 	"sort"
 	"strings"
+
+	"github.com/Szmelc-INC/CONVENTIONS.md/internal/frontmatter"
 )
 
-type Rule struct{ Path, ID, Title, Trigger, Body string }
+type Rule struct {
+	Path, ID, Title, Trigger, Body string
+	Scope                          []string
+	Requires                       []string
+}
 
 func Find(root string) ([]Rule, error) {
 	var paths []string
@@ -40,6 +46,7 @@ func parse(path, text string) Rule {
 	r := Rule{Path: filepath.ToSlash(path), Body: text}
 	lines := strings.Split(text, "\n")
 	front := false
+	var frontLines []string
 	for i, line := range lines {
 		t := strings.TrimSpace(line)
 		if i == 0 && t == "---" {
@@ -54,6 +61,7 @@ func parse(path, text string) Rule {
 			if strings.HasPrefix(t, "id:") {
 				r.ID = strings.TrimSpace(strings.Trim(strings.TrimPrefix(t, "id:"), "\"'"))
 			}
+			frontLines = append(frontLines, line)
 			continue
 		}
 		if r.Title == "" && strings.HasPrefix(t, "# ") {
@@ -62,6 +70,11 @@ func parse(path, text string) Rule {
 		if r.Trigger == "" && strings.HasPrefix(t, "> Load when: ") {
 			r.Trigger = strings.TrimPrefix(t, "> Load when: ")
 		}
+	}
+	if len(frontLines) > 0 {
+		frontLines = append([]string{"---"}, frontLines...)
+		r.Scope = frontmatter.List(frontLines, "scope")
+		r.Requires = frontmatter.List(frontLines, "requires")
 	}
 	return r
 }
