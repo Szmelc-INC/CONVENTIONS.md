@@ -12,7 +12,7 @@ id: conventions.formats.env
 
 ## Minimal example
 
-A comment per key; the value with spaces is quoted; the values are placeholders, never real credentials.
+A comment goes on every key. The value with spaces is quoted. The values are placeholders, never real credentials.
 
 ```sh
 # Port the dashboard listens on
