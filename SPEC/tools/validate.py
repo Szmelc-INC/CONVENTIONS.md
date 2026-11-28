@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate Format 1.0 JSON fixtures and indexed collections."""
+"""Validate Format 1.0/1.1 JSON fixtures and indexed collections."""
 from __future__ import annotations
 
 import json
@@ -15,7 +15,7 @@ try:
     from referencing import Registry, Resource
     import yaml
 except ImportError as exc:
-    raise SystemExit("Install jsonschema 4.x to run the Format 1.0 validator") from exc
+    raise SystemExit("Install jsonschema 4.x to run the Format 1.0/1.1 validator") from exc
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SCHEMAS = ROOT / "SPEC" / "schemas"
@@ -221,7 +221,7 @@ def main() -> int:
     if failures:
         print("\n".join(failures), file=sys.stderr)
         return 1
-    print("Format 1.0 reference validator: all fixtures passed")
+    print("Format 1.0/1.1 reference validator: all fixtures passed")
     roots = args.root or [pathlib.Path.cwd()] * len(args.index)
     if len(roots) != len(args.index):
         parser.error("provide one --root for each --index, or omit all roots")

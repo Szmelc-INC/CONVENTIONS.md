@@ -28,6 +28,8 @@ All notable changes to the conventions are documented here. Format: [Keep a Chan
 
 - Profile customization walkthrough in the DIY guide: template to `PROFILES/<id>/`, values to replace, default profile, first build (`CONTRIBUTING/DIY.md`).
 
+- Conventions Format 1.1 (additive draft): optional rule front matter keys `requires`, `links`, provenance (`sources`, `version`, `verified_at`, `owner`) and `tier`; updated front-matter schema and conformance fixtures (`SPEC/`). One PR per slice from decision 0002; this is slice 1 (#142).
+
 ## [3.1.0] - 2026-11-26
 
 ### Added
