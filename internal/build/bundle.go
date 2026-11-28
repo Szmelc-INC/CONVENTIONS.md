@@ -54,7 +54,14 @@ func renderBundleMap(root string) ([]byte, error) {
 	fmt.Fprintf(&out, "Map of `CONVENTIONS/`. Full guide: [`%s`](%s).\n\n", readmePath, readmePath)
 	out.WriteString("| Path | What | Load when |\n|---|---|---|\n")
 	for _, file := range files {
-		if !strings.HasPrefix(file.path, "CONVENTIONS/") || file.path == readmePath || indexStatus(file.path) != "stable" {
+		if !strings.HasPrefix(file.path, "CONVENTIONS/") || file.path == readmePath {
+			continue
+		}
+		// Mirror build.sh map_rows: skip the lane subtrees (listed as directory
+		// rows below) and non-map assets; generated INDEX.md maps stay listed.
+		if strings.HasPrefix(file.path, "CONVENTIONS/EXPERIMENTAL/") ||
+			strings.HasPrefix(file.path, "CONVENTIONS/LEGACY/") ||
+			ignoredMapPath(file.path) {
 			continue
 		}
 		fmt.Fprintf(&out, "| [`%s`](%s) | %s | %s |\n", file.path, file.path, file.title, file.trigger)
