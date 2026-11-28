@@ -26,6 +26,8 @@ All notable changes to the conventions are documented here. Format: [Keep a Chan
 
 - `install.sh status --json` documented for automation, with the output shape (`HUMANS/README.md`).
 
+- Profile customization walkthrough in the DIY guide: template to `PROFILES/<id>/`, values to replace, default profile, first build (`CONTRIBUTING/DIY.md`).
+
 ## [3.1.0] - 2026-11-26
 
 ### Added
