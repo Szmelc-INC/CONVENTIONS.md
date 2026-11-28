@@ -32,6 +32,8 @@ All notable changes to the conventions are documented here. Format: [Keep a Chan
 
 - `conventions lint` graph checks for the Format 1.1 keys: self dependencies (`CONV009`), missing `requires` targets (`CONV010`), `requires` cycles (`CONV011`), and missing `links` targets (`CONV012`). Orphan rules missing from `index.json` keep the existing `CONV008` finding. This is slice 2 (#142).
 
+- `conventions resolve [WORKSPACE]`: workspace resolver with `--paths`, `--json` and `--bundle` outputs, `--include`/`--exclude` rule-ID overrides, an `--ignore-file` with glob patterns, and a `--limit` scan cap that reports truncation. Scope globs follow the Format 1.0 path-glob syntax; `requires` prerequisites expand in load order. This is slice 3 (#142).
+
 ## [3.1.0] - 2026-11-26
 
 ### Added
