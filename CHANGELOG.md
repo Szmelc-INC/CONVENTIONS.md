@@ -22,6 +22,8 @@ All notable changes to the conventions are documented here. Format: [Keep a Chan
 
 - The issue rules list every issue form with its file and preset labels (`CONVENTIONS/GITHUB/ISSUES.md`).
 
+- Format-rule examples: a minimal `.env.example` (`CONVENTIONS/FORMATS/ENV.md`), relative-link examples (`CONVENTIONS/FORMATS/MARKDOWN/STYLE.md`), and an escaped-pipe table (`CONVENTIONS/FORMATS/MARKDOWN/TABLES.md`).
+
 ## [3.1.0] - 2026-11-26
 
 ### Added
