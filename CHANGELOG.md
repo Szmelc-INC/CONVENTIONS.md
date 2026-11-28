@@ -34,6 +34,8 @@ All notable changes to the conventions are documented here. Format: [Keep a Chan
 
 - `conventions resolve [WORKSPACE]`: workspace resolver with `--paths`, `--json` and `--bundle` outputs, `--include`/`--exclude` rule-ID overrides, an `--ignore-file` with glob patterns, and a `--limit` scan cap that reports truncation. Scope globs follow the Format 1.0 path-glob syntax; `requires` prerequisites expand in load order. This is slice 3 (#142).
 
+- Generated per-category `INDEX.md` maps: one map per directory that holds stable rules (`| File | id | Load when |`), one hop below the root index; they are not rules and stay out of `index.json`. This is slice 4 (#142).
+
 ## [3.1.0] - 2026-11-26
 
 ### Added

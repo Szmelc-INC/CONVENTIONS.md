@@ -19,6 +19,7 @@ Map of `META/`. Full guide: [`META/README.md`](META/README.md).
 | [`META/tests/added-rules.d/webui-style-split.txt`](META/tests/added-rules.d/webui-style-split.txt) | Web UI style split (#71). |  |
 | [`META/tests/install.bats`](META/tests/install.bats) | profile_field <profile> <key>: a [profile] value of PROFILES/<profile>/profile.toml. |  |
 | [`META/tests/profile-changes.d/00-README.tsv`](META/tests/profile-changes.d/00-README.tsv) | One <topic>.tsv per change that edits a v2.0.2 stable rule: path<TAB>reason. |  |
+| [`META/tests/profile-changes.d/category-index-maps.tsv`](META/tests/profile-changes.d/category-index-maps.tsv) | Category index maps (#142 slice 4): generated per-category INDEX.md maps. |  |
 | [`META/tests/profile-changes.d/format-examples.tsv`](META/tests/profile-changes.d/format-examples.tsv) | Format examples (#135-#137): env, relative-link and escaped-pipe examples. |  |
 | [`META/tests/profile-changes.d/frontmatter-skill-example.tsv`](META/tests/profile-changes.d/frontmatter-skill-example.tsv) | Frontmatter rule (#138): minimal SKILL.md example; rule files use their rule header. |  |
 | [`META/tests/profile-changes.d/issue-forms.tsv`](META/tests/profile-changes.d/issue-forms.tsv) | Issue forms (#131): list every issue form with its file and preset labels. |  |

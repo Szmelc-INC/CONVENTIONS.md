@@ -9,55 +9,69 @@ Map of `CONVENTIONS/`. Full guide: [`CONVENTIONS/README.md`](CONVENTIONS/README.
 |---|---|---|
 | [`CONVENTIONS/CODE/DOTFILES.md`](CONVENTIONS/CODE/DOTFILES.md) | Shell environment & dotfiles | building or changing a shell setup: rc files, dotfiles, plugins, prompt, shell integrations. |
 | [`CONVENTIONS/CODE/GO.md`](CONVENTIONS/CODE/GO.md) | Go | writing, building or releasing Go code. |
+| [`CONVENTIONS/CODE/INDEX.md`](CONVENTIONS/CODE/INDEX.md) | CONVENTIONS/CODE index |  |
 | [`CONVENTIONS/CODE/NAMING.md`](CONVENTIONS/CODE/NAMING.md) | Naming | naming a repo, binary, package, env var, config key, file or doc. |
 | [`CONVENTIONS/CODE/SHELL.md`](CONVENTIONS/CODE/SHELL.md) | Shell scripts | writing or editing a shell script (bash, zsh, POSIX sh) or an installer. |
 | [`CONVENTIONS/CODE/STACK.md`](CONVENTIONS/CODE/STACK.md) | Stack defaults | starting a project or tool, or choosing a language or dependencies. |
 | [`CONVENTIONS/DESIGN/COLORS.md`](CONVENTIONS/DESIGN/COLORS.md) | Colors | any UI, TUI, CLI color, web page, theme, badge or graphic. |
+| [`CONVENTIONS/DESIGN/INDEX.md`](CONVENTIONS/DESIGN/INDEX.md) | CONVENTIONS/DESIGN index |  |
 | [`CONVENTIONS/FORMATS/EDITORCONFIG.md`](CONVENTIONS/FORMATS/EDITORCONFIG.md) | EditorConfig & line endings | creating a repo, or adding `.editorconfig` or `.gitattributes`. |
 | [`CONVENTIONS/FORMATS/ENV.md`](CONVENTIONS/FORMATS/ENV.md) | .env files | adding a `.env` file, `.env.example`, or env-file loading to a project. |
+| [`CONVENTIONS/FORMATS/INDEX.md`](CONVENTIONS/FORMATS/INDEX.md) | CONVENTIONS/FORMATS index |  |
 | [`CONVENTIONS/FORMATS/JSON.md`](CONVENTIONS/FORMATS/JSON.md) | JSON | writing, generating or validating a JSON file or JSON output. |
 | [`CONVENTIONS/FORMATS/MARKDOWN/FRONTMATTER.md`](CONVENTIONS/FORMATS/MARKDOWN/FRONTMATTER.md) | Markdown frontmatter | adding YAML frontmatter to a Markdown file. |
 | [`CONVENTIONS/FORMATS/MARKDOWN/GITHUB-EXTRAS.md`](CONVENTIONS/FORMATS/MARKDOWN/GITHUB-EXTRAS.md) | GitHub Markdown extras | using alerts, collapsible sections, task lists, diagrams, footnotes, badges or images in Markdown rendered on GitHub. |
+| [`CONVENTIONS/FORMATS/MARKDOWN/INDEX.md`](CONVENTIONS/FORMATS/MARKDOWN/INDEX.md) | CONVENTIONS/FORMATS/MARKDOWN index |  |
 | [`CONVENTIONS/FORMATS/MARKDOWN/STYLE.md`](CONVENTIONS/FORMATS/MARKDOWN/STYLE.md) | Markdown style | writing or editing any Markdown file. |
 | [`CONVENTIONS/FORMATS/MARKDOWN/TABLES.md`](CONVENTIONS/FORMATS/MARKDOWN/TABLES.md) | Markdown tables | adding a table to a Markdown file. |
 | [`CONVENTIONS/FORMATS/TOML.md`](CONVENTIONS/FORMATS/TOML.md) | TOML | writing or parsing a TOML file. |
 | [`CONVENTIONS/FORMATS/YAML.md`](CONVENTIONS/FORMATS/YAML.md) | YAML | writing a GitHub workflow, issue form, compose file, frontmatter, or any YAML a tool requires. |
 | [`CONVENTIONS/GITHUB/ACTIONS/CI.md`](CONVENTIONS/GITHUB/ACTIONS/CI.md) | CI | setting up or changing CI checks or required status checks, or fixing a red CI run. |
+| [`CONVENTIONS/GITHUB/ACTIONS/INDEX.md`](CONVENTIONS/GITHUB/ACTIONS/INDEX.md) | CONVENTIONS/GITHUB/ACTIONS index |  |
 | [`CONVENTIONS/GITHUB/ACTIONS/WORKFLOWS.md`](CONVENTIONS/GITHUB/ACTIONS/WORKFLOWS.md) | Workflows | writing or editing a GitHub Actions workflow, reusable workflow or composite action. |
 | [`CONVENTIONS/GITHUB/CODE-SECURITY.md`](CONVENTIONS/GITHUB/CODE-SECURITY.md) | Code security | creating a repo, adding dependencies, or handling Dependabot, secret-scanning or code-scanning alerts. |
 | [`CONVENTIONS/GITHUB/CODING-AGENTS.md`](CONVENTIONS/GITHUB/CODING-AGENTS.md) | Coding agents on GitHub | assigning issues to a coding agent, @-mentioning an agent on GitHub, or running an agent from a workflow. |
 | [`CONVENTIONS/GITHUB/DEPLOYMENTS/ENVIRONMENTS.md`](CONVENTIONS/GITHUB/DEPLOYMENTS/ENVIRONMENTS.md) | Deployment environments | deploying anything from Actions, or adding deployment secrets. |
 | [`CONVENTIONS/GITHUB/DEPLOYMENTS/GITHUB-PAGES.md`](CONVENTIONS/GITHUB/DEPLOYMENTS/GITHUB-PAGES.md) | GitHub Pages | publishing a site, docs or web UI on GitHub Pages. |
+| [`CONVENTIONS/GITHUB/DEPLOYMENTS/INDEX.md`](CONVENTIONS/GITHUB/DEPLOYMENTS/INDEX.md) | CONVENTIONS/GITHUB/DEPLOYMENTS index |  |
 | [`CONVENTIONS/GITHUB/DEPLOYMENTS/WEBUI-STYLE.md`](CONVENTIONS/GITHUB/DEPLOYMENTS/WEBUI-STYLE.md) | Web UI style | building or restyling a project web page, Pages site or web UI. |
 | [`CONVENTIONS/GITHUB/DISCUSSIONS.md`](CONVENTIONS/GITHUB/DISCUSSIONS.md) | Discussions | enabling GitHub Discussions, choosing categories, or moving threads between issues and discussions. |
+| [`CONVENTIONS/GITHUB/INDEX.md`](CONVENTIONS/GITHUB/INDEX.md) | CONVENTIONS/GITHUB index |  |
 | [`CONVENTIONS/GITHUB/ISSUES.md`](CONVENTIONS/GITHUB/ISSUES.md) | Issues | creating, triaging or closing issues, or adding issue templates. |
 | [`CONVENTIONS/GITHUB/ORGANIZATIONS.md`](CONVENTIONS/GITHUB/ORGANIZATIONS.md) | Organizations | creating or maintaining a GitHub organization, its profile, teams, or org-wide defaults. |
 | [`CONVENTIONS/GITHUB/PROJECTS.md`](CONVENTIONS/GITHUB/PROJECTS.md) | Projects | planning work across issues, creating or editing a GitHub Project board. |
 | [`CONVENTIONS/GITHUB/PULL-REQUESTS.md`](CONVENTIONS/GITHUB/PULL-REQUESTS.md) | Pull requests | committing, pushing, or opening/reviewing/merging a PR. |
 | [`CONVENTIONS/GITHUB/RELEASES/AUTOMATION.md`](CONVENTIONS/GITHUB/RELEASES/AUTOMATION.md) | Release automation | writing or running a release workflow or script, attaching release assets, or bumping downstream packages. |
 | [`CONVENTIONS/GITHUB/RELEASES/CHANNELS.md`](CONVENTIONS/GITHUB/RELEASES/CHANNELS.md) | Release channels | deciding where a build is published: stable, pre-release, experimental or nightly. |
+| [`CONVENTIONS/GITHUB/RELEASES/INDEX.md`](CONVENTIONS/GITHUB/RELEASES/INDEX.md) | CONVENTIONS/GITHUB/RELEASES index |  |
 | [`CONVENTIONS/GITHUB/RELEASES/TAGS.md`](CONVENTIONS/GITHUB/RELEASES/TAGS.md) | Tags | creating, pushing, protecting or fixing a release tag. |
 | [`CONVENTIONS/GITHUB/RELEASES/VERSIONING.md`](CONVENTIONS/GITHUB/RELEASES/VERSIONING.md) | Releases & versioning | bumping a version, preparing a release, or planning a major version. |
+| [`CONVENTIONS/GITHUB/REPO/INDEX.md`](CONVENTIONS/GITHUB/REPO/INDEX.md) | CONVENTIONS/GITHUB/REPO index |  |
 | [`CONVENTIONS/GITHUB/REPO/LABELS.md`](CONVENTIONS/GITHUB/REPO/LABELS.md) | Labels | creating, editing or applying issue/PR labels, or setting up a new repo. |
 | [`CONVENTIONS/GITHUB/REPO/METADATA.md`](CONVENTIONS/GITHUB/REPO/METADATA.md) | Repo metadata | creating a repo, first push, release, or editing README/manifest/license. |
 | [`CONVENTIONS/GITHUB/REPO/SETTINGS.md`](CONVENTIONS/GITHUB/REPO/SETTINGS.md) | Repo settings | creating a repo, changing its GitHub settings, merge options, rulesets or feature toggles. |
 | [`CONVENTIONS/GITHUB/WIKI.md`](CONVENTIONS/GITHUB/WIKI.md) | Wiki | enabling a GitHub wiki or deciding where project docs live. |
 | [`CONVENTIONS/INTERFACES/CLI.md`](CONVENTIONS/INTERFACES/CLI.md) | CLI | building or changing a command-line tool. |
 | [`CONVENTIONS/INTERFACES/CONFIG.md`](CONVENTIONS/INTERFACES/CONFIG.md) | Configuration | adding a config file, options, env vars, or storage paths to a tool. |
+| [`CONVENTIONS/INTERFACES/INDEX.md`](CONVENTIONS/INTERFACES/INDEX.md) | CONVENTIONS/INTERFACES index |  |
 | [`CONVENTIONS/INTERFACES/TUI.md`](CONVENTIONS/INTERFACES/TUI.md) | TUI | building a TUI, or any project that has a CLI. |
 | [`CONVENTIONS/INTERFACES/WEBUI/ACCESSIBILITY.md`](CONVENTIONS/INTERFACES/WEBUI/ACCESSIBILITY.md) | Web UI accessibility | making a web UI usable with keyboard, assistive technology or accessibility preferences. |
 | [`CONVENTIONS/INTERFACES/WEBUI/ARCHITECTURE.md`](CONVENTIONS/INTERFACES/WEBUI/ARCHITECTURE.md) | Web UI architecture | building a web UI, docs site or Pages site from scratch, or restructuring its build or page code. |
 | [`CONVENTIONS/INTERFACES/WEBUI/COMPONENTS.md`](CONVENTIONS/INTERFACES/WEBUI/COMPONENTS.md) | Web UI components | building a carousel, filter, menu, modal, popup, install panel or icon set for a web UI. |
+| [`CONVENTIONS/INTERFACES/WEBUI/INDEX.md`](CONVENTIONS/INTERFACES/WEBUI/INDEX.md) | CONVENTIONS/INTERFACES/WEBUI index |  |
 | [`CONVENTIONS/INTERFACES/WEBUI/KEYBOARD.md`](CONVENTIONS/INTERFACES/WEBUI/KEYBOARD.md) | Web UI keyboard | adding keyboard shortcuts or keyboard navigation to a web UI. |
 | [`CONVENTIONS/INTERFACES/WEBUI/LAYOUT.md`](CONVENTIONS/INTERFACES/WEBUI/LAYOUT.md) | Web UI layout | laying out a web page or arranging its header, navigation and content. |
 | [`CONVENTIONS/INTERFACES/WEBUI/OVERLAYS.md`](CONVENTIONS/INTERFACES/WEBUI/OVERLAYS.md) | Web UI overlays | adding a modal, popup, menu, copy button or share action to a web UI. |
 | [`CONVENTIONS/INTERFACES/WEBUI/ROUTING.md`](CONVENTIONS/INTERFACES/WEBUI/ROUTING.md) | Web UI routing | adding views, deep links or URL handling to a web UI. |
 | [`CONVENTIONS/INTERFACES/WEBUI/THEME.md`](CONVENTIONS/INTERFACES/WEBUI/THEME.md) | Web UI theme | choosing colors, themes, typography or visual effects for a web UI. |
 | [`CONVENTIONS/PACKAGING/ARCH.md`](CONVENTIONS/PACKAGING/ARCH.md) | Arch packaging | packaging, releasing, or adding install instructions. |
+| [`CONVENTIONS/PACKAGING/INDEX.md`](CONVENTIONS/PACKAGING/INDEX.md) | CONVENTIONS/PACKAGING index |  |
 | [`CONVENTIONS/PACKAGING/INSTALL.md`](CONVENTIONS/PACKAGING/INSTALL.md) | Install & uninstall | writing an installer, a setup script, install instructions, or uninstall steps. |
 | [`CONVENTIONS/PACKAGING/NIX.md`](CONVENTIONS/PACKAGING/NIX.md) | Nix packaging | packaging, releasing, or setting up a dev environment. |
+| [`CONVENTIONS/PROFILES/INDEX.md`](CONVENTIONS/PROFILES/INDEX.md) | CONVENTIONS/PROFILES index |  |
 | [`CONVENTIONS/PROFILES/OVERLAYS.md`](CONVENTIONS/PROFILES/OVERLAYS.md) | Profile overlays | selecting a profile or applying team, project or user-specific rule overrides. |
 | [`CONVENTIONS/REPO/DOCS.md`](CONVENTIONS/REPO/DOCS.md) | Docs structure | writing or restructuring a README, guide or docs page, or filling the body of one of its sections. |
+| [`CONVENTIONS/REPO/INDEX.md`](CONVENTIONS/REPO/INDEX.md) | CONVENTIONS/REPO index |  |
 | [`CONVENTIONS/REPO/LAYOUT.md`](CONVENTIONS/REPO/LAYOUT.md) | Repository layout | creating a repo, adding top-level files or directories, or auditing a repo against the conventions. |
 | [`CONVENTIONS/REPO/STE100PP.md`](CONVENTIONS/REPO/STE100PP.md) | STE100++ controlled writing | writing or reviewing docs prose, procedures, help text, error messages, tool descriptions or agent prompts. |
 | [`CONVENTIONS/REPO/WRITING.md`](CONVENTIONS/REPO/WRITING.md) | Writing & voice | writing docs, help text, error messages, commit messages, or community and lore text. |
@@ -65,6 +79,7 @@ Map of `CONVENTIONS/`. Full guide: [`CONVENTIONS/README.md`](CONVENTIONS/README.
 | [`CONVENTIONS/SPECS/ORIGINAL/CORE-MAPS.md`](CONVENTIONS/SPECS/ORIGINAL/CORE-MAPS.md) | Core maps | organising a doc tree into cores, adding a core or category, or editing a core README. |
 | [`CONVENTIONS/SPECS/ORIGINAL/DESIGN-MD.md`](CONVENTIONS/SPECS/ORIGINAL/DESIGN-MD.md) | Design docs & agent briefs | starting a project, writing a brief for a coding agent, or changing a project's architecture. |
 | [`CONVENTIONS/SPECS/ORIGINAL/INDEX-MD.md`](CONVENTIONS/SPECS/ORIGINAL/INDEX-MD.md) | Lazy-load indexes | generating, reading or changing INDEX.md, index.json or an all-in-one rule bundle. |
+| [`CONVENTIONS/SPECS/ORIGINAL/INDEX.md`](CONVENTIONS/SPECS/ORIGINAL/INDEX.md) | CONVENTIONS/SPECS/ORIGINAL index |  |
 | [`CONVENTIONS/SPECS/ORIGINAL/RULE-FILES.md`](CONVENTIONS/SPECS/ORIGINAL/RULE-FILES.md) | Rule files | writing, naming or reviewing a convention rule file. |
 | [`CONVENTIONS/SPECS/THIRD-PARTY/AGENTS-MD.md`](CONVENTIONS/SPECS/THIRD-PARTY/AGENTS-MD.md) | Agent instruction files | creating or editing AGENTS.md, CLAUDE.md, GEMINI.md, QWEN.md, or Cursor/Copilot/Kiro/Windsurf rules in any project. |
 | [`CONVENTIONS/SPECS/THIRD-PARTY/AWESOME-LIST.md`](CONVENTIONS/SPECS/THIRD-PARTY/AWESOME-LIST.md) | Awesome list | creating, editing or submitting an awesome list (`awesome-<topic>` repo). |
@@ -72,6 +87,7 @@ Map of `CONVENTIONS/`. Full guide: [`CONVENTIONS/README.md`](CONVENTIONS/README.
 | [`CONVENTIONS/SPECS/THIRD-PARTY/CODE-OF-CONDUCT-MD.md`](CONVENTIONS/SPECS/THIRD-PARTY/CODE-OF-CONDUCT-MD.md) | Code of conduct | adding a code of conduct to a repo or organization, or opening a project to outside contributors. |
 | [`CONVENTIONS/SPECS/THIRD-PARTY/CODEOWNERS.md`](CONVENTIONS/SPECS/THIRD-PARTY/CODEOWNERS.md) | Code owners | adding or editing CODEOWNERS, or requiring owner review on pull requests. |
 | [`CONVENTIONS/SPECS/THIRD-PARTY/CONTRIBUTING-MD.md`](CONVENTIONS/SPECS/THIRD-PARTY/CONTRIBUTING-MD.md) | Contributing guide | creating or editing a project's CONTRIBUTING.md. |
+| [`CONVENTIONS/SPECS/THIRD-PARTY/INDEX.md`](CONVENTIONS/SPECS/THIRD-PARTY/INDEX.md) | CONVENTIONS/SPECS/THIRD-PARTY index |  |
 | [`CONVENTIONS/SPECS/THIRD-PARTY/LICENSE.md`](CONVENTIONS/SPECS/THIRD-PARTY/LICENSE.md) | License file | adding or changing a project's license file, or writing license fields in manifests. |
 | [`CONVENTIONS/SPECS/THIRD-PARTY/LLMS-TXT.md`](CONVENTIONS/SPECS/THIRD-PARTY/LLMS-TXT.md) | llms.txt | publishing docs or a site meant for LLMs, or generating an llms.txt. |
 | [`CONVENTIONS/SPECS/THIRD-PARTY/MCP-JSON.md`](CONVENTIONS/SPECS/THIRD-PARTY/MCP-JSON.md) | MCP server config | adding, sharing or committing MCP server configuration (.mcp.json) in a project. |
@@ -79,6 +95,7 @@ Map of `CONVENTIONS/`. Full guide: [`CONVENTIONS/README.md`](CONVENTIONS/README.
 | [`CONVENTIONS/SPECS/THIRD-PARTY/SECURITY-MD.md`](CONVENTIONS/SPECS/THIRD-PARTY/SECURITY-MD.md) | Security policy | creating or editing SECURITY.md, or setting up vulnerability reporting. |
 | [`CONVENTIONS/SPECS/THIRD-PARTY/SKILL-MD.md`](CONVENTIONS/SPECS/THIRD-PARTY/SKILL-MD.md) | Skills (SKILL.md) | writing, editing, or installing an agent skill. |
 | [`CONVENTIONS/SYSTEMS/ARCH.md`](CONVENTIONS/SYSTEMS/ARCH.md) | Arch Linux | targeting, installing on, or integrating a tool with Arch Linux. |
+| [`CONVENTIONS/SYSTEMS/INDEX.md`](CONVENTIONS/SYSTEMS/INDEX.md) | CONVENTIONS/SYSTEMS index |  |
 | [`CONVENTIONS/SYSTEMS/LINUX.md`](CONVENTIONS/SYSTEMS/LINUX.md) | Other Linux distros | supporting or documenting install on Debian, Ubuntu, Fedora or another non-Arch, non-NixOS distro. |
 | [`CONVENTIONS/SYSTEMS/MACOS.md`](CONVENTIONS/SYSTEMS/MACOS.md) | macOS | supporting macOS, or writing scripts or paths that must also run on macOS. |
 | [`CONVENTIONS/SYSTEMS/NIX.md`](CONVENTIONS/SYSTEMS/NIX.md) | Nix and NixOS | targeting NixOS, Nix on another OS, or nix-darwin. |
@@ -87,6 +104,7 @@ Map of `CONVENTIONS/`. Full guide: [`CONVENTIONS/README.md`](CONVENTIONS/README.
 | [`CONVENTIONS/WORKFLOW/BRANCHES.md`](CONVENTIONS/WORKFLOW/BRANCHES.md) | Branches | creating branches, opening/merging PRs, releasing, or promoting/deprecating a convention. |
 | [`CONVENTIONS/WORKFLOW/COMMITS.md`](CONVENTIONS/WORKFLOW/COMMITS.md) | Commits | writing a commit message or PR title. |
 | [`CONVENTIONS/WORKFLOW/FINISH.md`](CONVENTIONS/WORKFLOW/FINISH.md) | Finish every change | finishing a feature or fix, before calling work done. |
+| [`CONVENTIONS/WORKFLOW/INDEX.md`](CONVENTIONS/WORKFLOW/INDEX.md) | CONVENTIONS/WORKFLOW index |  |
 | [`CONVENTIONS/WORKFLOW/NOTIFY.md`](CONVENTIONS/WORKFLOW/NOTIFY.md) | Notifications | a job runs > ~10 min, or a failure needs a human. |
 | [`CONVENTIONS/WORKFLOW/VERIFICATION.md`](CONVENTIONS/WORKFLOW/VERIFICATION.md) | Verification | any code change. |
 | [`CONVENTIONS/EXPERIMENTAL/`](CONVENTIONS/EXPERIMENTAL/) | Opt-in proposals (lane `experimental`) | User opts into experimental conventions |
@@ -2036,6 +2054,7 @@ id: conventions.specs.original.index-md
 
 - Generated by the build script from file headers (first content line is the title, followed by `> Load when:`); stable and experimental rule IDs come from YAML front matter. The generated `INDEX.md` carries a "generated, do not edit" comment. Never hand-edit; the build's `--check` mode fails CI when stale.
 - `INDEX.md`: `# Index`, a read-once instruction, then `| File | Load when |` tables per section: Always on, Cores, Rules, Skills, Experimental (opt-in only), Legacy (title only).
+- Category maps: one generated `<dir>/INDEX.md` per directory that holds stable rules, with `| File | id | Load when |` rows. They load one hop below the root index, are not rules, and stay out of `index.json`.
 - `index.json`: `name`, `repo`, `entries[]` with `path`, `title`, `load_when`, `status` (`always|stable|experimental|legacy`), `kind` (`global|core|skill|rule|archive`), stable `id` for rules, optional `origin` (`third-party|original`, from the path) and `compat` (registry ids citing the file); `compatible_disclaimer` and `compatible[]` from `META/compat/registry.toml`; schema `META/schema/index.schema.json`.
 - Bundle (`CONVENTIONS.md`): map of the rule tree, then every stable rule inlined, headings demoted one level, each after a `<!-- source: <path> -->` marker. For tools that cannot lazy-load; never loaded together with the index.
 - Agents read `INDEX.md` once per session, then only files whose trigger matches; never bulk-read, never `@import` rule files into always-on instructions.
