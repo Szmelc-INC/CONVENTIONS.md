@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"sort"
 	"strings"
 )
 
@@ -24,6 +25,13 @@ type ruleIdentity struct {
 	line int
 }
 
+type depEdge struct {
+	from     string
+	fromPath string
+	to       string
+	line     int
+}
+
 type Finding struct {
 	ID      string `json:"ruleId"`
 	Message string `json:"message"`
@@ -39,6 +47,7 @@ func Run(root string) (Report, error) {
 	report := Report{}
 	identities := make(map[string]ruleIdentity)
 	seenIDs := make(map[string]string)
+	var requires, links []depEdge
 	err := filepath.WalkDir(root, func(p string, d os.DirEntry, e error) error {
 		if e != nil {
 			return e
@@ -64,20 +73,30 @@ func Run(root string) (Report, error) {
 			return nil
 		}
 		lines := strings.Split(text, "\n")
+		docID, docIDLine := frontMatterID(lines)
 		if requiresStableID(rel) {
-			id, idLine := frontMatterID(lines)
-			if id == "" {
+			if docID == "" {
 				report.Findings = append(report.Findings, Finding{"CONV005", "Missing stable rule ID", rel, 1})
 			} else {
-				if !stableIDPattern.MatchString(id) {
-					report.Findings = append(report.Findings, Finding{"CONV006", "Invalid stable rule ID", rel, idLine})
+				if !stableIDPattern.MatchString(docID) {
+					report.Findings = append(report.Findings, Finding{"CONV006", "Invalid stable rule ID", rel, docIDLine})
 				}
-				if previous, ok := seenIDs[id]; ok {
-					report.Findings = append(report.Findings, Finding{"CONV007", fmt.Sprintf("Duplicate stable rule ID %q (also used by %s)", id, previous), rel, idLine})
+				if previous, ok := seenIDs[docID]; ok {
+					report.Findings = append(report.Findings, Finding{"CONV007", fmt.Sprintf("Duplicate stable rule ID %q (also used by %s)", docID, previous), rel, docIDLine})
 				} else {
-					seenIDs[id] = rel
+					seenIDs[docID] = rel
 				}
-				identities[rel] = ruleIdentity{id: id, line: idLine}
+				identities[rel] = ruleIdentity{id: docID, line: docIDLine}
+			}
+		}
+		if docID != "" {
+			targets, _ := frontMatterList(lines, "requires")
+			for _, v := range targets {
+				requires = append(requires, depEdge{from: docID, fromPath: rel, to: v, line: docIDLine})
+			}
+			related, _ := frontMatterList(lines, "links")
+			for _, v := range related {
+				links = append(links, depEdge{from: docID, fromPath: rel, to: v, line: docIDLine})
 			}
 		}
 		titleLine, triggerLine := -1, -1
@@ -118,7 +137,167 @@ func Run(root string) (Report, error) {
 	if err := checkIndexIdentities(root, identities, &report); err != nil {
 		return report, err
 	}
+	checkDependencies(requires, links, seenIDs, &report)
 	return report, nil
+}
+
+func checkDependencies(requires, links []depEdge, defined map[string]string, report *Report) {
+	sortEdges(requires)
+	sortEdges(links)
+	for _, e := range requires {
+		if e.to == e.from {
+			report.Findings = append(report.Findings, Finding{"CONV009", fmt.Sprintf("Rule %q requires itself", e.from), e.fromPath, e.line})
+		} else if _, ok := defined[e.to]; !ok {
+			report.Findings = append(report.Findings, Finding{"CONV010", fmt.Sprintf("requires target %q is not defined by any rule", e.to), e.fromPath, e.line})
+		}
+	}
+	for _, e := range links {
+		if e.to == e.from {
+			report.Findings = append(report.Findings, Finding{"CONV009", fmt.Sprintf("Rule %q links to itself", e.from), e.fromPath, e.line})
+		} else if _, ok := defined[e.to]; !ok {
+			report.Findings = append(report.Findings, Finding{"CONV012", fmt.Sprintf("links target %q is not defined by any rule", e.to), e.fromPath, e.line})
+		}
+	}
+	checkRequiresCycles(requires, defined, report)
+}
+
+func sortEdges(edges []depEdge) {
+	sort.Slice(edges, func(i, j int) bool {
+		if edges[i].fromPath != edges[j].fromPath {
+			return edges[i].fromPath < edges[j].fromPath
+		}
+		if edges[i].to != edges[j].to {
+			return edges[i].to < edges[j].to
+		}
+		return edges[i].from < edges[j].from
+	})
+}
+
+func checkRequiresCycles(requires []depEdge, defined map[string]string, report *Report) {
+	adjacency := make(map[string][]string)
+	nodeLine := make(map[string]depEdge)
+	for _, e := range requires {
+		if _, ok := defined[e.to]; !ok || e.to == e.from {
+			continue
+		}
+		adjacency[e.from] = append(adjacency[e.from], e.to)
+		if _, ok := nodeLine[e.from]; !ok {
+			nodeLine[e.from] = e
+		}
+	}
+	for _, targets := range adjacency {
+		sort.Strings(targets)
+	}
+	color := make(map[string]int)
+	reported := make(map[string]bool)
+	var stack []string
+	var visit func(node string)
+	visit = func(node string) {
+		color[node] = 1
+		stack = append(stack, node)
+		for _, target := range adjacency[node] {
+			switch color[target] {
+			case 0:
+				visit(target)
+			case 1:
+				start := len(stack) - 1
+				for start >= 0 && stack[start] != target {
+					start--
+				}
+				if start < 0 {
+					continue
+				}
+				chain := append(append([]string{}, stack[start:]...), target)
+				key := strings.Join(chain, " -> ")
+				if !reported[key] {
+					reported[key] = true
+					e := nodeLine[node]
+					report.Findings = append(report.Findings, Finding{"CONV011", "Requires cycle: " + strings.Join(chain, " -> "), e.fromPath, e.line})
+				}
+			}
+		}
+		stack = stack[:len(stack)-1]
+		color[node] = 2
+	}
+	for _, node := range sortedKeys(adjacency) {
+		if color[node] == 0 {
+			visit(node)
+		}
+	}
+}
+
+func sortedKeys(m map[string][]string) []string {
+	keys := make([]string, 0, len(m))
+	for k := range m {
+		keys = append(keys, k)
+	}
+	sort.Strings(keys)
+	return keys
+}
+
+func frontMatterList(lines []string, key string) ([]string, int) {
+	if len(lines) == 0 || strings.TrimSpace(lines[0]) != "---" {
+		return nil, 0
+	}
+	prefix := key + ":"
+	flow := regexp.MustCompile(`^` + regexp.QuoteMeta(prefix) + `\s*\[(.*)\]\s*$`)
+	scalar := regexp.MustCompile(`^` + regexp.QuoteMeta(prefix) + `\s*(\S.*)$`)
+	item := regexp.MustCompile(`^[ \t]*-[ \t]*(.*?)\s*$`)
+	for i := 1; i < len(lines); i++ {
+		t := strings.TrimSpace(lines[i])
+		if t == "---" {
+			break
+		}
+		if strings.HasPrefix(t, prefix) {
+			if m := flow.FindStringSubmatch(t); m != nil {
+				return splitFlow(m[1]), i + 1
+			}
+			if m := scalar.FindStringSubmatch(t); m != nil {
+				return []string{unquote(m[1])}, i + 1
+			}
+			var values []string
+			for j := i + 1; j < len(lines); j++ {
+				inner := strings.TrimSpace(lines[j])
+				if inner == "---" {
+					break
+				}
+				if inner == "" {
+					continue
+				}
+				m := item.FindStringSubmatch(lines[j])
+				if m == nil {
+					break
+				}
+				if v := unquote(m[1]); v != "" {
+					values = append(values, v)
+				}
+			}
+			return values, i + 1
+		}
+	}
+	return nil, 0
+}
+
+func splitFlow(s string) []string {
+	if strings.TrimSpace(s) == "" {
+		return nil
+	}
+	parts := strings.Split(s, ",")
+	out := make([]string, 0, len(parts))
+	for _, p := range parts {
+		if v := unquote(p); v != "" {
+			out = append(out, v)
+		}
+	}
+	return out
+}
+
+func unquote(s string) string {
+	s = strings.TrimSpace(s)
+	if len(s) >= 2 && ((s[0] == '"' && s[len(s)-1] == '"') || (s[0] == '\'' && s[len(s)-1] == '\'')) {
+		return s[1 : len(s)-1]
+	}
+	return s
 }
 
 func requiresStableID(path string) bool {

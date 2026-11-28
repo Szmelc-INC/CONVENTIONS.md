@@ -30,6 +30,8 @@ All notable changes to the conventions are documented here. Format: [Keep a Chan
 
 - Conventions Format 1.1 (additive draft): optional rule front matter keys `requires`, `links`, provenance (`sources`, `version`, `verified_at`, `owner`) and `tier`; updated front-matter schema and conformance fixtures (`SPEC/`). One PR per slice from decision 0002; this is slice 1 (#142).
 
+- `conventions lint` graph checks for the Format 1.1 keys: self dependencies (`CONV009`), missing `requires` targets (`CONV010`), `requires` cycles (`CONV011`), and missing `links` targets (`CONV012`). Orphan rules missing from `index.json` keep the existing `CONV008` finding. This is slice 2 (#142).
+
 ## [3.1.0] - 2026-11-26
 
 ### Added
