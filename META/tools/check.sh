@@ -44,6 +44,7 @@ while IFS= read -r f; do
   esac
   case $f in
     AGENTS/adapters/* | AGENTS/global/* | AGENTS/skills/* | AGENTS/modes/* | TEMPLATES/* | META/tools/* | META/schema/* | META/compat/* | META/assets/* | CONVENTIONS/LEGACY/*) continue ;;
+    */INDEX.md) continue ;; # generated per-category maps
   esac
   header "$f"
   grep -qF "\`$f\`" INDEX.md || err "$f: not listed in INDEX.md"
@@ -301,7 +302,7 @@ else
       [[ -z $u || $u =~ ^https://[^[:space:]\<\>\"\']+$ ]] || err "$w: link '$u' must be https"
     done
   done <<<"$raw"
-  for f in CONVENTIONS/SPECS/THIRD-PARTY/*.md; do [[ -n ${cited[$f]:-} ]] || err "$f: no $REGISTRY entry cites it in spec"; done
+  for f in CONVENTIONS/SPECS/THIRD-PARTY/*.md; do [[ $f == */INDEX.md ]] && continue; [[ -n ${cited[$f]:-} ]] || err "$f: no $REGISTRY entry cites it in spec"; done
   for f in "$ICONS"/*.svg; do
     [[ -n ${used[$f]:-} ]] || err "$f: icon not used by any registry entry"
     grep -q '^<svg [^>]*fill="currentColor"' "$f" || err "$f: root <svg> needs fill=\"currentColor\""

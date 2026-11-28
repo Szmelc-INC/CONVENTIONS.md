@@ -11,11 +11,13 @@ Map of `AGENTS/`. Full guide: [`AGENTS/README.md`](AGENTS/README.md).
 | [`AGENTS/PROMPT/AGENT-PROMPTS.md`](AGENTS/PROMPT/AGENT-PROMPTS.md) | Prompts for agents | writing a system prompt, subagent or task brief for an agent that runs commands, edits files or calls tools. |
 | [`AGENTS/PROMPT/CLASSES.md`](AGENTS/PROMPT/CLASSES.md) | Prompt classes | deciding which sections a prompt needs, or combining two kinds of work in one prompt. |
 | [`AGENTS/PROMPT/DOCS-VOICE.md`](AGENTS/PROMPT/DOCS-VOICE.md) | Docs voice profile | drafting or rewriting a README or guide in the house docs voice, or briefing an agent to write docs. |
+| [`AGENTS/PROMPT/INDEX.md`](AGENTS/PROMPT/INDEX.md) | AGENTS/PROMPT index |  |
 | [`AGENTS/PROMPT/META-PROMPTS.md`](AGENTS/PROMPT/META-PROMPTS.md) | Meta-prompts | asking an agent to write, review, tighten or test a prompt. |
 | [`AGENTS/PROMPT/TASK-PROMPTS.md`](AGENTS/PROMPT/TASK-PROMPTS.md) | Task prompts | looking for a ready prompt for everyday work: planning, debugging, reviewing, summarizing, distilling, deciding, learning. |
 | [`AGENTS/PROMPT/TESTING.md`](AGENTS/PROMPT/TESTING.md) | Testing a prompt | checking a prompt before use, or after it produced a wrong or uneven output. |
 | [`AGENTS/PROMPT/WRITING.md`](AGENTS/PROMPT/WRITING.md) | Writing a prompt | wording or tightening the lines of a prompt, or choosing its examples, placeholders and untrusted-input handling. |
 | [`AGENTS/RULES/EFFICIENCY.md`](AGENTS/RULES/EFFICIENCY.md) | Token efficiency | choosing a model or effort level, configuring a harness or subagent, writing instruction files, or a session grows long. |
+| [`AGENTS/RULES/INDEX.md`](AGENTS/RULES/INDEX.md) | AGENTS/RULES index |  |
 | [`AGENTS/RULES/MEMORY.md`](AGENTS/RULES/MEMORY.md) | Agent memory | saving, recalling, updating or deleting an agent memory, or designing a memory store or memory MCP tool. |
 | [`AGENTS/RULES/SUBAGENTS.md`](AGENTS/RULES/SUBAGENTS.md) | Subagents & tools | considering a subagent, parallel work, skills/MCP use, or long-running commands. |
 | [`AGENTS/adapters/copilot/conventions.instructions.md`](AGENTS/adapters/copilot/conventions.instructions.md) | Generated adapter: Global rules |  |

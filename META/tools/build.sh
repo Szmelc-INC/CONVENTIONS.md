@@ -135,6 +135,7 @@ status() {
   esac
   case $1 in
     AGENTS/adapters/* | AGENTS/global/* | AGENTS/skills/* | AGENTS/modes/* | TEMPLATES/* | META/tools/* | META/schema/* | META/compat/* | META/assets/*) echo skip ;;
+    */INDEX.md) echo skip ;;
     CONVENTIONS/EXPERIMENTAL/*) echo experimental ;;
     CONVENTIONS/LEGACY/*) echo legacy ;;
     *) echo stable ;;
@@ -216,6 +217,28 @@ ENTRY_TRIGGER="Installed as skill \`$(profile_value profile.skill_name)\`; entry
 
 emit() { mkdir -p "$out/$(dirname "$1")"; render >"$out/$1"; }
 link() { printf '[`%s`](%s)' "$1" "$1"; }
+
+# --- per-category INDEX.md ---------------------------------------------------
+# One map per directory that holds stable rules, one hop below the root index.
+# Directories without stable rules get no map; never treat them as rules.
+# Generate before the core maps so their map rows can read the files.
+declare -A CAT_RULES=()
+CAT_INDEX=()
+for f in "${STABLE[@]}"; do CAT_RULES[$(dirname "$f")]+=" $f"; done
+for dir in $(printf '%s\n' "${!CAT_RULES[@]}" | sort); do
+  {
+    echo "# $dir index"
+    echo "$GEN_NOTE"
+    echo
+    echo '| File | id | Load when |'
+    echo '|---|---|---|'
+    for f in ${CAT_RULES[$dir]}; do
+      echo "| \`$f\` | \`$(fm "$f" id)\` | $(cell "$(trigger "$f")") |"
+    done
+  } | emit "$dir/INDEX.md"
+  CAT_INDEX+=("$dir/INDEX.md")
+done
+GENERATED+=("${CAT_INDEX[@]}")
 
 # --- core maps ----------------------------------------------------------------
 # map_rows <core>: table of every tracked file under the core. CONVENTIONS lists

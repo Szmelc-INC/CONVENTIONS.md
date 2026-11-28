@@ -265,6 +265,9 @@ func indexStatus(p string) string {
 			return "skip"
 		}
 	}
+	if strings.HasSuffix(p, "/INDEX.md") {
+		return "skip" // generated per-category maps
+	}
 	if strings.HasPrefix(p, "CONVENTIONS/EXPERIMENTAL/") {
 		return "experimental"
 	}
