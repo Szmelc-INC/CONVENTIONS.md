@@ -1788,7 +1788,7 @@ id: conventions.repo.layout
 | `PKGBUILD`, `flake.nix` | anything installable | `CONVENTIONS/PACKAGING/ARCH.md`, `CONVENTIONS/PACKAGING/NIX.md` |
 | CI workflow | always | Build the package and run tests on every PR (`CONVENTIONS/GITHUB/ACTIONS/CI.md`) |
 
-- Directories by job: source (`cmd/`, `internal/`, `src/`), `scripts/`, `tests/`, `docs/`, `completions/`; packaging in `packaging/<system>/` (`./packaging/arch/PKGBUILD`).
+- Directories by job: source (`cmd/`, `internal/`, `src/`), `scripts/`, `tests/`, `docs/`, `completions/`; packaging at the root or in a packaging subdirectory.
 - One entry point: one command with subcommands, not a pile of loose scripts.
 - Features are files: modules, plugins, drivers and addons live in their own directory and can be added, toggled and removed without touching the core.
 - Never commit: secrets, machine-local overrides (`*.local.*`), build output, large data or model artefacts. Gitignore them.
