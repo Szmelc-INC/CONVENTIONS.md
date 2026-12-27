@@ -24,6 +24,7 @@ Map of `META/`. Full guide: [`META/README.md`](META/README.md).
 | [`META/tests/profile-changes.d/frontmatter-skill-example.tsv`](META/tests/profile-changes.d/frontmatter-skill-example.tsv) | Frontmatter rule (#138): minimal SKILL.md example; rule files use their rule header. |  |
 | [`META/tests/profile-changes.d/issue-forms.tsv`](META/tests/profile-changes.d/issue-forms.tsv) | Issue forms (#131): list every issue form with its file and preset labels. |  |
 | [`META/tests/profile-changes.d/merge-policy.tsv`](META/tests/profile-changes.d/merge-policy.tsv) | Merge policy: merge commit or rebase, never squash; more maintainers. |  |
+| [`META/tests/profile-changes.d/notify-public-mirror.tsv`](META/tests/profile-changes.d/notify-public-mirror.tsv) | Stable rule changes: public log mirror of dc-notify |  |
 | [`META/tests/profile-changes.d/release-signing.tsv`](META/tests/profile-changes.d/release-signing.tsv) | Stage 4 quality gates: require cryptographically signed annotated release tags. |  |
 | [`META/tests/profile-changes.d/ste-prose-migration.tsv`](META/tests/profile-changes.d/ste-prose-migration.tsv) | STE100++ prose migration (#70): semicolons split into sentences. |  |
 | [`META/tests/profile-changes.d/webui-style-split.tsv`](META/tests/profile-changes.d/webui-style-split.tsv) | Web UI style split (#71): the retained stable ID now resolves through a compatibility stub. |  |
